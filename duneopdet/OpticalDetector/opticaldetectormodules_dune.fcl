@@ -95,13 +95,13 @@ standard_fbk_daphnev2_template_digitizer.SPEDataFile: "SPE_DAPHNE2_FBK_2022.dat"
 standard_fbk_daphnev2_template_digitizer.algo_threshold: @local::template_algo_sspleadingedge
 
 standard_hpk_daphnev2_template_digitizer: @local::standard_fbk_daphnev2_template_digitizer
-standard_kpk_daphnev2_template_digitizer.SPEDataFile: "SPE_DAPHNE2_HPK_2022.dat" # Path to SPE template
+standard_hpk_daphnev2_template_digitizer.SPEDataFile: "SPE_DAPHNE2_HPK_2022.dat" # Path to SPE template
 
 standard_fbk_caen_template_digitizer: @local::standard_fbk_daphnev2_template_digitizer
 standard_fbk_caen_template_digitizer.SPEDataFile: "SPE_CAEN_FBK_2022.dat" # Path to SPE template
 
 standard_hpk_caen_template_digitizer: @local::standard_fbk_daphnev2_template_digitizer
-standard_kpk_caen_template_digitizer.SPEDataFile: "SPE_CAEN_HPK_2022.dat" # Path to SPE template
+standard_hpk_caen_template_digitizer.SPEDataFile: "SPE_CAEN_HPK_2022.dat" # Path to SPE template
 
 standard_template_digitizer: @local::standard_fbk_daphnev2_template_digitizer
 
@@ -111,13 +111,13 @@ standard_fbk_daphnev2_template_digitizer_1x2x6.SPEDataFile: "SPE_DAPHNE2_FBK_202
 standard_fbk_daphnev2_template_digitizer_1x2x6.algo_threshold: @local::template_algo_sspleadingedge
 
 standard_hpk_daphnev2_template_digitizer_1x2x6: @local::standard_fbk_daphnev2_template_digitizer_1x2x6
-standard_kpk_daphnev2_template_digitizer_1x2x6.SPEDataFile: "SPE_DAPHNE2_HPK_2022.dat" # Path to SPE template
+standard_hpk_daphnev2_template_digitizer_1x2x6.SPEDataFile: "SPE_DAPHNE2_HPK_2022.dat" # Path to SPE template
 
 standard_fbk_caen_template_digitizer_1x2x6: @local::standard_fbk_daphnev2_template_digitizer_1x2x6
 standard_fbk_caen_template_digitizer_1x2x6.SPEDataFile: "SPE_CAEN_FBK_2022.dat" # Path to SPE template
 
 standard_hpk_caen_template_digitizer_1x2x6: @local::standard_fbk_daphnev2_template_digitizer_1x2x6
-standard_kpk_caen_template_digitizer_1x2x6.SPEDataFile: "SPE_CAEN_HPK_2022.dat" # Path to SPE template
+standard_hpk_caen_template_digitizer_1x2x6.SPEDataFile: "SPE_CAEN_HPK_2022.dat" # Path to SPE template
 
 standard_template_digitizer_1x2x6: @local::standard_fbk_daphnev2_template_digitizer_1x2x6
 

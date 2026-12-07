@@ -5,9 +5,9 @@ BEGIN_PROLOG
 semianalytical_model_settings: {
   do_refl:                  false
   do_include_anode_refl:    false
-  vuvhitspars:              @local::dunefd_pdfastsim_par_ar.VUVHits
-  vishitspars:              @local::dunefd_pdfastsim_par_ar_refl.VISHits
-  OpticalPathTool:          @local::dunefd_pdfastsim_par_ar.OpticalPathTool
+  vuvhitspars:              @local::dunefd_pdfastsim_par_center_ar.VUVHits
+  vishitspars:              @local::dunefd_1x2x6_pdfastsim_par_ar_refl.VISHits
+  OpticalPathTool:          @local::dunefd_pdfastsim_par_center_ar.OpticalPathTool
 }
 
 computablegraph_settings: {
