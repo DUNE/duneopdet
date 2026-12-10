@@ -27,14 +27,14 @@ dunefd_pdfastsim_par_center_ar.OpticalPathTool:       @local::DUNEHD10ktCenterOp
 dunefd_pdfastsim_par_center_ar.VUVHits.VerticalBorderCorrectionMode: true
 
 # Upsteam/downstream region, radial border corrections
-# Border correction offset of 2600 cm 
+# Border correction offset of 2300 cm 
 dunefd_pdfastsim_par_ends_ar:                       @local::standard_pdfastsim_par_ar
 dunefd_pdfastsim_par_ends_ar.VUVTiming:             @local::dune_vuv_timing_parameterization
 dunefd_pdfastsim_par_ends_ar.VUVHits:               @local::dune_vuv_ends_hits_parameterization
 dunefd_pdfastsim_par_ends_ar.OpticalPathTool:       @local::DUNEHD10ktEndsOpticalPath
 dunefd_pdfastsim_par_ends_ar.VUVHits.VerticalBorderCorrectionMode: false
 dunefd_pdfastsim_par_ends_ar.VUVHits.ApplyBorderCorrectionZOffset: true
-dunefd_pdfastsim_par_ends_ar.VUVHits.BorderCorrectionZOffset: 2600
+dunefd_pdfastsim_par_ends_ar.VUVHits.BorderCorrectionZOffset: 2300
 
 # As above, but fast-only scintillation for high Xe concentration
 dunefd_pdfastsim_par_center_ar_fastonly:              @local::dunefd_pdfastsim_par_center_ar
