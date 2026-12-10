@@ -50,7 +50,7 @@ dune_vuv_timing_parameterization:
   Expo_over_Landau_norm:  @local::Expo_over_Landau_norm_dune
   
   # Discretisation step size in cm
-  step_size: 1.
+  step_size: 5. # coarser timing for speed
   # Min and maximum distance in cm parameterisations are generated for (only generated when required to prevent long initial loading time)
   max_d: 1000.
   min_d: 25.
@@ -272,7 +272,57 @@ dune_vis_timing_parameterization:
 
 
 # VUV/DIRECT LIGHT: NUMBER OF HITS CORRECTIONS UPDATED MODEL
-# DUNE-SP Gaisser-Hillas 
+# DUNE HD 10kt 
+# Argon - default
+# Central region 600 < Z < 5200 cm, using vertical border corrections
+GH_PARS_RS100cm_hd10kt_vertical_flat_dune: [ [1.06656, 1.01287, 0.973907, 0.930742, 0.836206, 0.746542, 0.6298, 0.512618, 0.440234],
+    						 [114.051, 156.342, 139.439, 151.883, 168.741, 192.437, 211.562, 216.659, 188.808],
+			     			 [10, 10.8446, 13.7794, 14.5809, 16.9822, 47.8667, 87.7901, 109.905, 190.175],
+			    			 [-5000, -3000, -3000, -3000, -3000, -1000, -500, -500, -100] ]
+GH_border_RS100cm_hd10kt_vertical_angulo_flat_dune: [5, 15, 25, 35, 45, 55, 65, 75, 85]
+GH_border_RS100cm_hd10kt_vertical_flat_dune: [ [0.00022064, 0.000468116, 0.000472698, 0.000325581, 0.00029964, 0.000246886, 0.000232267, 0.000192802, 0.000177721],
+							   [0.039849, 0.0105155, 0.0453854, 0.0548482, 0.0435591, 0.0344589, 0.0087647, 0.00748703, -0.0160986],
+							   [-8.39188e-08, -0.00126255, -0.00408115, -0.00456896, -0.0054967, -0.0164537, -0.0209328, -0.0326887, -0.0305976] ]
+
+dune_vuv_center_hits_parameterization:
+{
+ FlatPDCorr: true
+ GH_PARS_flat: @local::GH_PARS_RS100cm_hd10kt_vertical_flat_dune
+ GH_border_angulo_flat: @local::GH_border_RS100cm_hd10kt_vertical_angulo_flat_dune
+ GH_border_flat: @local::GH_border_RS100cm_hd10kt_vertical_flat_dune
+ 
+ DomePDCorr: false
+
+ MaxPDDistance: 1000
+
+ delta_angulo_vuv: 10
+}
+
+# Upsteam/downstream region Z < 600 or Z > 5200 cm, using radial border corrections
+GH_PARS_RS100cm_hd10kt_radial_flat_dune: [ [1.05771, 1.03441, 0.991388, 0.917057, 0.818227, 0.741968, 0.626491, 0.503576, 0.424387],
+    						 [112.718, 131.235, 138.976, 151.912, 168.84, 186.997, 210.416, 222.933, 191.575],
+			     			 [10.0001, 13.126, 13.3898, 14.9475, 17.0883, 51.0922, 91.2961, 114.547, 198.874],
+			    			 [-5000, -3000, -3000, -3000, -3000, -1000, -500, -500, -100] ]
+GH_border_RS100cm_hd10kt_radial_angulo_flat_dune: [5, 15, 25, 35, 45, 55, 65, 75, 85]
+GH_border_RS100cm_hd10kt_radial_flat_dune: [ [0.000222189, 0.000354487, 0.000339953, 0.000342517, 0.000336089, 0.000218331, 0.000228371, 0.000205886, 0.000196043],
+							   [0.0455101, 0.0493485, 0.0504254, 0.052256, 0.0526557, 0.0594801, 0.0298841, 0.0122059, 0.00781184],
+							   [-1.23036e-07, -0.00232599, -0.00262399, -0.00454642, -0.00563241, -0.0205725, -0.0282012, -0.0404975, -0.0598287] ]
+
+dune_vuv_ends_hits_parameterization:
+{
+ FlatPDCorr: true
+ GH_PARS_flat: @local::GH_PARS_RS100cm_hd10kt_radial_flat_dune
+ GH_border_angulo_flat: @local::GH_border_RS100cm_hd10kt_radial_angulo_flat_dune
+ GH_border_flat: @local::GH_border_RS100cm_hd10kt_radial_flat_dune
+ 
+ DomePDCorr: false
+
+ MaxPDDistance: 1000
+
+ delta_angulo_vuv: 10
+}
+
+# DUNE-SP 1x2x6 Gaisser-Hillas 
 # Note: corrections include effects of fully simulated wire planes  
 
 # Argon - default
@@ -285,7 +335,7 @@ GH_border_RS100cm_flat_dune: [ [-9.63855e-05, -6.82604e-05, -9.63478e-05, -0.000
 							   [-0.0662469, -0.0504497, -0.0596321, -0.0418021, -0.0342462, -0.0531668, -0.0522639, -0.0578887, -0.0591081],
 							   [-0.00593207, -0.00672713, -0.0020843, -0.00216374, 0.00901291, 0.00385402, 0.0066081, 0.0341547, 0.0446519] ]
 
-dune_vuv_RS100cm_hits_parameterization:
+dune_1x2x6_vuv_RS100cm_hits_parameterization:
 {
  FlatPDCorr: true
  GH_PARS_flat: @local::GH_PARS_RS100cm_flat_dune
@@ -310,7 +360,7 @@ GH_border_Xenon_flat_dune: [ [0.000212425, 0.000200659, 0.000179874, 0.000165088
 							 [0.151348, 0.168286, 0.153929, 0.12419, 0.0834517, 0.0955464, -0.0175567, -0.112032, -1.98752e-10],
 							 [-0.114771, -0.19272, -0.182644, -0.130611, -0.115369, -0.279817, -0.276752, -0.294378, 0.0783223] ]
 
-dune_vuv_Xenon_hits_parameterization:
+dune_1x2x6_vuv_Xenon_hits_parameterization:
 {
  FlatPDCorr: true
  GH_PARS_flat: @local::GH_PARS_Xenon_flat_dune
@@ -617,7 +667,7 @@ dunevd_vuv_Argon_hits_parameterization:
 dunevd_vuv_timing_parameterization: @local::dune_vuv_timing_parameterization
 dunevd_vuv_timing_parameterization.angle_bin_timing_vuv: 90 	# run in single bin mode for speed, gain in precision not warranted without vd specific parameterisation
 dunevd_vuv_timing_parameterization.step_size: 5. 		# larger step size for speed, gain in precision not warranted without vd specific parameterisation
-dunevd_vuv_timing_parameterization.max_d: 4000.  		# cm
+dunevd_vuv_timing_parameterization.max_d: 1000.  		# cm
 
 
 
