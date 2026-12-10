@@ -20,6 +20,8 @@ cet_set_compiler_flags(DIAGS CAUTIOUS
   WERROR
   NO_UNDEFINED
   EXTRA_FLAGS -pedantic -Wno-unused-local-typedefs
+  $<$<COMPILE_LANGUAGE:CXX>:-Wno-deprecated-enum-float-conversion>
+  $<$<COMPILE_LANGUAGE:CXX>:-Wno-deprecated-enum-enum-conversion>
 )
 
 cet_cmake_module_directories(Modules BINARY)
