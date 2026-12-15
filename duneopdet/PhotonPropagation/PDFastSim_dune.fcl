@@ -111,6 +111,9 @@ dunevd_pdfastsim_par_ar:                       @local::standard_pdfastsim_par_ar
 dunevd_pdfastsim_par_ar.VUVTiming:             @local::dunevd_vuv_timing_parameterization
 dunevd_pdfastsim_par_ar.VUVHits:               @local::dunevd_vuv_Argon_hits_parameterization
 dunevd_pdfastsim_par_ar.OnlyActiveVolume:      true
+# With 10 ppm xenon the argon triplet also decays by energy transfer to xenon (7320 ns x ppm):
+# 1/(1/1600 + 10/7320) = 502.23 ns instead of 1600 ns. SIPMOpSensorSim keeps 0.31 (= 502.23/1600) of this late light.
+dunevd_pdfastsim_par_ar.ScintTimeTool.SlowDecayTime: 502.23
 
 # As above, but fast-only scintillation for high Xe concentration
 dunevd_pdfastsim_par_ar_fastonly:                 @local::dunevd_pdfastsim_par_ar
@@ -147,6 +150,7 @@ dunevd_pdfastsim_pvs_ar_external.SimulationLabel:    IonAndScintExternal
 dunevd_pdfastsim_pvs_ar_external.IncludePropTime:    true          
 dunevd_pdfastsim_pvs_ar_external.DoFastComponent:    true
 dunevd_pdfastsim_pvs_ar_external.DoSlowComponent:    true
+dunevd_pdfastsim_pvs_ar_external.ScintTimeTool.SlowDecayTime: 502.23   # see dunevd_pdfastsim_par_ar
 dunevd_pdfastsim_pvs_ar_external.DoReflectedLight:   false
 dunevd_pdfastsim_pvs_ar_external.GeoPropTimeOnly:    false  
 dunevd_pdfastsim_pvs_ar_external.VUVTiming:	     @local::dunevd_vuv_timing_parameterization # use argon propogation time model. 
